@@ -1,0 +1,29 @@
+{% extends 'hotelApp/base.html' %}
+
+{% block title %}{{ hotel.name }}{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <h1>{{ hotel.name }}</h1>
+    <p>{{ hotel.location }}</p>
+    <p>{{ hotel.description|default:'Choose a room and confirm your stay.' }}</p>
+</section>
+
+<section class="room-list wide">
+    {% for room in rooms %}
+        <article class="room-card">
+            <div>
+                <h3>Room {{ room.room_number }}</h3>
+                <p>{{ room.get_room_type_display }} · {{ room.capacity }} guests</p>
+            </div>
+            <div class="price-box">
+                <strong>Rs. {{ room.price }}</strong>
+                <span>per night</span>
+                <a href="{% url 'book_room' room.id %}">Book Now</a>
+            </div>
+        </article>
+    {% empty %}
+        <p>No active rooms are available for this hotel.</p>
+    {% endfor %}
+</section>
+{% endblock %}

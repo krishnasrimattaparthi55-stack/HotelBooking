@@ -1,0 +1,24 @@
+{% extends 'hotelApp/base.html' %}
+
+{% block title %}Book Room{% endblock %}
+
+{% block content %}
+<section class="form-page">
+    <div class="form-card">
+        <h1>Book Room {{ room.room_number }}</h1>
+        <p>{{ room.hotel.name }} · {{ room.hotel.location }}</p>
+        <p class="muted">{{ room.get_room_type_display }} room, Rs. {{ room.price }} per night</p>
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            {% for field in form %}
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {{ field.errors }}
+            {% endfor %}
+            <button type="submit">Confirm Booking</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends 'hotelApp/base.html' %}
+
+{% block title %}Available Hotels{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div>
+        <p class="eyebrow">Hotel Booking Platform</p>
+        <h1>Find rooms by city, price, and room type.</h1>
+        <p>Browse hotels, book available rooms, and manage your booking history from one place.</p>
+    </div>
+</section>
+
+<section class="search-panel">
+    <form method="get" class="search-form">
+        <input type="search" name="q" value="{{ query }}" placeholder="Search hotel or city">
+        <select name="type">
+            <option value="">All room types</option>
+            {% for value, label in room_types %}
+                <option value="{{ value }}" {% if room_type == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Search</button>
+    </form>
+</section>
+
+<section class="content-grid">
+    <div>
+        <h2>Hotels</h2>
+        <div class="hotel-list">
+            {% for hotel in hotels %}
+                <article class="hotel-card">
+                    {% if hotel.image_url %}
+                        <img src="{{ hotel.image_url }}" alt="{{ hotel.name }}">
+                    {% endif %}
+                    <div>
+                        <h3>{{ hotel.name }}</h3>
+                        <p class="muted">{{ hotel.location }}</p>
+                        <p>{{ hotel.description|default:'Comfortable rooms with easy online booking.' }}</p>
+                        <a href="{% url 'hotel_detail' hotel.id %}">View Rooms</a>
+                    </div>
+                </article>
+            {% empty %}
+                <p>No hotels found.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <aside>
+        <h2>Available Rooms</h2>
+        <div class="room-list">
+            {% for room in rooms %}
+                <article class="room-card">
+                    <div>
+                        <h3>Room {{ room.room_number }}</h3>
+                        <p>{{ room.hotel.name }} · {{ room.hotel.location }}</p>
+                        <p>{{ room.get_room_type_display }} · {{ room.capacity }} guests</p>
+                    </div>
+                    <div class="price-box">
+                        <strong>Rs. {{ room.price }}</strong>
+                        <span>per night</span>
+                        <a href="{% url 'book_room' room.id %}">Book</a>
+                    </div>
+                </article>
+            {% empty %}
+                <p>No rooms found.</p>
+            {% endfor %}
+        </div>
+    </aside>
+</section>
+{% endblock %}

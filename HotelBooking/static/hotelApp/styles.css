@@ -1,0 +1,255 @@
+:root {
+    --bg: #f6f7fb;
+    --text: #172033;
+    --muted: #667085;
+    --primary: #0f766e;
+    --primary-dark: #115e59;
+    --line: #d9dee8;
+    --card: #ffffff;
+    --danger: #b42318;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 6vw;
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    color: var(--text);
+    font-size: 22px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.logout-form {
+    margin: 0;
+}
+
+button,
+.nav-button,
+.price-box a,
+.search-form button {
+    border: 0;
+    border-radius: 6px;
+    background: var(--primary);
+    color: #ffffff;
+    padding: 10px 14px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+button:hover,
+.nav-button:hover,
+.price-box a:hover,
+.search-form button:hover {
+    background: var(--primary-dark);
+}
+
+main {
+    padding: 28px 6vw 50px;
+}
+
+.hero {
+    background: linear-gradient(135deg, #15313a, #0f766e);
+    color: #ffffff;
+    padding: 48px;
+    border-radius: 8px;
+}
+
+.hero h1 {
+    max-width: 760px;
+    margin: 8px 0;
+    font-size: 42px;
+}
+
+.hero p {
+    max-width: 650px;
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.search-panel {
+    margin: 24px 0;
+}
+
+.search-form {
+    display: grid;
+    grid-template-columns: 1fr 220px auto;
+    gap: 12px;
+}
+
+input,
+select {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 11px 12px;
+    font-size: 15px;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 26px;
+    align-items: start;
+}
+
+.hotel-list,
+.room-list,
+.booking-table {
+    display: grid;
+    gap: 16px;
+}
+
+.hotel-card,
+.room-card,
+.booking-row,
+.form-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 18px;
+}
+
+.hotel-card {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 18px;
+}
+
+.hotel-card img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.room-card,
+.booking-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.price-box {
+    min-width: 130px;
+    display: grid;
+    gap: 8px;
+    align-content: start;
+    text-align: right;
+}
+
+.price-box span,
+.muted {
+    color: var(--muted);
+}
+
+.page-heading {
+    margin-bottom: 22px;
+}
+
+.page-heading h1 {
+    margin-bottom: 6px;
+}
+
+.wide {
+    max-width: 900px;
+}
+
+.form-page {
+    display: flex;
+    justify-content: center;
+}
+
+.form-card {
+    width: min(520px, 100%);
+}
+
+.form-card form {
+    display: grid;
+    gap: 10px;
+}
+
+.form-card label {
+    font-weight: 700;
+}
+
+.errorlist {
+    margin: 0;
+    padding-left: 20px;
+    color: var(--danger);
+}
+
+.messages {
+    padding: 16px 6vw 0;
+}
+
+.message {
+    background: #ecfdf3;
+    border: 1px solid #abefc6;
+    color: #067647;
+    border-radius: 6px;
+    padding: 12px 14px;
+}
+
+.danger {
+    background: var(--danger);
+}
+
+@media (max-width: 800px) {
+    .site-header,
+    nav,
+    .room-card,
+    .booking-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .hero {
+        padding: 28px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .search-form,
+    .content-grid,
+    .hotel-card {
+        grid-template-columns: 1fr;
+    }
+
+    .price-box {
+        text-align: left;
+    }
+}
